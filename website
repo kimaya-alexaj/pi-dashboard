@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raspberry Pi Dashboard (Simulated)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px auto;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .value {
+      font-size: 2rem;
+      margin-top: 10px;
+    }
+    iframe {
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crayfish Farm Dashboard (Demo)</h1>
+
+  <div class="card">
+    <h2>Session Time</h2>
+    <div id="timer" class="value">00:00</div>
+  </div>
+
+  <div class="card">
+    <h2>Temperature</h2>
+    <div id="temperature" class="value">-- °C</div>
+    <p style="font-size:0.9rem; color:#666">(updates every 30s)</p>
+  </div>
+
+  <div class="card">
+    <h2>Feeding Status</h2>
+    <div id="fed" class="value">Not Fed</div>
+    <p style="font-size:0.9rem; color:#666">Press SPACE to toggle</p>
+  </div>
+
+  <div class="card">
+    <h2>Live Stream</h2>
+    <!-- Replace YOUTUBE_ID with your actual livestream ID -->
+    <iframe src="https://www.youtube.com/embed/YOUTUBE_ID" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    // --- Session Timer ---
+    let startTime = Date.now();
+    function updateTimer() {
+      const elapsed = Date.now() - startTime;
+      const seconds = Math.floor(elapsed / 1000) % 60;
+      const minutes = Math.floor(elapsed / 60000);
+      document.getElementById("timer").innerText =
+        String(minutes).padStart(2, '0') + ":" + String(seconds).padStart(2, '0');
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // --- Temperature (random every 30s) ---
+    function randomTemperature() {
+      return (Math.random() * (25 - 18) + 18).toFixed(1);
+    }
+    function updateTemperature() {
+      document.getElementById("temperature").innerText = randomTemperature() + " °C";
+    }
+    updateTemperature();
+    setInterval(updateTemperature, 30000);
+
+    // --- Feeding Status (spacebar toggle) ---
+    let fed = false;
+    document.addEventListener("keydown", function(event) {
+      if (event.code === "Space") {
+        fed = !fed;
+        document.getElementById("fed").innerText = fed ? "Fed" : "Not Fed";
+      }
+    });
+  </script>
+</body>
+</html>
